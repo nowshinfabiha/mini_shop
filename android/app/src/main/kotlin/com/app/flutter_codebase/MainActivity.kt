@@ -1,4 +1,4 @@
-package com.app.flutter_codebase
+package com.app.mini_shop
 
 import io.flutter.embedding.android.FlutterActivity
 

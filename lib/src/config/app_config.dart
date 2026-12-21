@@ -1,40 +1,31 @@
-import '../middleware/dio_logging_interceptor.dart';
 import 'package:dio/dio.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 
-import 'package:firebase_storage/firebase_storage.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
-
+/// App-wide constants and the Dio factory.
 class AppConfig {
   AppConfig._();
-  static late final Dio dio;
-  static FirebaseAuth get firebaseAuth => FirebaseAuth.instance;
-  static FirebaseFirestore get firestore => FirebaseFirestore.instance;
-  static FirebaseStorage get storage => FirebaseStorage.instance;
 
-  static String get baseUrl => _getBaseUrl();
+  static const appName = 'Mini Shop';
+  static const baseUrl = 'https://dummyjson.com';
+  static const seedColorHex = '#6750A4';
 
-  static Future<void> init() async {
-    await Firebase.initializeApp();
-    dio = Dio(
+  static const pageSize = 10;
+  static const deliveryCharge = 5.0; // fixed, in USD
+  static const searchDebounce = Duration(milliseconds: 400);
+  static const loadMoreThreshold = 300.0; // px from bottom that triggers paging
+
+  static Dio createDio() {
+    final dio = Dio(
       BaseOptions(
-        baseUrl: _getBaseUrl(),
-        connectTimeout: const Duration(seconds: 30),
-        receiveTimeout: const Duration(seconds: 30),
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
+        baseUrl: baseUrl,
+        connectTimeout: const Duration(seconds: 10),
+        receiveTimeout: const Duration(seconds: 10),
+        headers: const {'Accept': 'application/json'},
       ),
     );
-
-    dio.interceptors.add(DioLoggingInterceptor());
-
-  }
-
-  static String _getBaseUrl() {
-    return dotenv.get('API_BASE_URL', fallback: 'https://api.example.com');
+    if (kDebugMode) {
+      dio.interceptors.add(LogInterceptor(requestBody: false, responseBody: false));
+    }
+    return dio;
   }
 }

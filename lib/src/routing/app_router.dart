@@ -1,17 +1,11 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flutter_codebase/src/middleware/app_route_observer.dart';
-import 'package:flutter_codebase/src/routing/global_navigator.dart';
-import 'package:flutter_codebase/src/routing/app_routes.dart';
+import 'package:mini_shop/src/features/products/presentation/screens/product_list_screen.dart';
+import 'package:mini_shop/src/middleware/app_route_observer.dart';
+import 'package:mini_shop/src/routing/global_navigator.dart';
+import 'package:mini_shop/src/routing/app_routes.dart';
 
-import 'package:flutter_codebase/src/features/auth/presentation/screens/login_screen.dart';
-import 'package:flutter_codebase/src/features/auth/presentation/screens/signup_screen.dart';
-import 'package:flutter_codebase/src/features/auth/presentation/screens/forgot_password_screen.dart';
-
-import 'package:flutter_codebase/src/features/home/presentation/screens/home_page.dart';
-import 'package:flutter_codebase/src/features/onboarding/presentation/screens/onboarding_page.dart';
-
-import 'package:flutter_codebase/src/shared/widgets/ui/ui_showcase_screen.dart';
+import 'package:mini_shop/src/shared/widgets/ui/ui_showcase_screen.dart';
 import 'package:flutter/foundation.dart';
 
 final GoRouter appRouter = GoRouter(
@@ -22,28 +16,18 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: AppRoutes.onboarding,
       name: 'onboarding',
-      builder: (context, state) => const OnboardingPage(),
+      builder: (context, state) => const ProductListScreen(),
     ),
-    GoRoute(
-      path: AppRoutes.login,
-      name: 'login',
-      builder: (context, state) => const LoginScreen(),
-    ),
-    GoRoute(
-      path: AppRoutes.signup,
-      name: 'signup',
-      builder: (context, state) => const SignupScreen(),
-    ),
-    GoRoute(
-      path: AppRoutes.forgotPassword,
-      name: 'forgotPassword',
-      builder: (context, state) => const ForgotPasswordScreen(),
-    ),
-    GoRoute(
-      path: AppRoutes.home,
-      name: 'home',
-      builder: (context, state) => const HomePage(),
-    ),
+    // GoRoute(
+    //   path: AppRoutes.login,
+    //   name: 'login',
+    //   builder: (context, state) => const LoginScreen(),
+    // ),
+    // GoRoute(
+    //   path: AppRoutes.signup,
+    //   name: 'signup',
+    //   builder: (context, state) => const SignupScreen(),
+    // ),
     if (kDebugMode)
       GoRoute(
         path: AppRoutes.uiShowcase,

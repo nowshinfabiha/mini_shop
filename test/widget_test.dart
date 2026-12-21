@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:flutter_codebase/src/app.dart';
+import 'package:mini_shop/src/app.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -14,15 +14,16 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await EasyLocalization.ensureInitialized();
 
-    await tester.pumpWidget(
-      EasyLocalization(
-        supportedLocales: const [Locale('en'),Locale('es'),],
+    await tester.pumpWidget(EasyLocalization(
+      supportedLocales: const [
+        Locale('en'),
+        Locale('es'),
+      ],
       path: 'assets/translations',
-        fallbackLocale: const Locale('en'),
-        saveLocale: false,
-        child: const ProviderScope(child: App()),
-      )
-    );
+      fallbackLocale: const Locale('en'),
+      saveLocale: false,
+      child: const ProviderScope(child: App()),
+    ));
 
     // Verify that our base app builds successfully.
     expect(find.byType(App), findsOneWidget);

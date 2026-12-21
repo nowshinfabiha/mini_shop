@@ -1,92 +1,32 @@
 import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../config/app_config.dart';
-import '../utils/utils.dart';
+import '../core/error/failure.dart';
 
-/// A robust networking service powered by Dio.
-/// Network logging is handled by [DioLoggingInterceptor] middleware.
+
+final dioProvider = Provider<Dio>((ref) => AppConfig.createDio());
+
+final dioServiceProvider = Provider<DioService>(
+  (ref) => DioService(ref.watch(dioProvider)),
+);
+
+/// Thin wrapper over Dio: returns the response body and converts every
+/// [DioException] into a [Failure], so upper layers never see Dio types.
 class DioService {
-  DioService._();
-  static final DioService instance = DioService._();
+  DioService(this._dio);
 
-  FutureEither<Response<dynamic>> get(
-    String path, {
-    Map<String, dynamic>? queryParameters,
-  }) {
-    return runTask(
-      () => AppConfig.dio.get(path, queryParameters: queryParameters),
-      operation: 'dio.get',
-      category: LogCategory.network,
-      context: {'path': path},
-      requiresNetwork: true,
-    );
-  }
+  final Dio _dio;
 
-  FutureEither<Response<dynamic>> post(
-    String path, {
-    dynamic data,
-    Map<String, dynamic>? queryParameters,
-  }) {
-    return runTask(
-      () => AppConfig.dio.post(
-        path,
-        data: data,
-        queryParameters: queryParameters,
-      ),
-      operation: 'dio.post',
-      category: LogCategory.network,
-      context: {'path': path},
-      requiresNetwork: true,
-    );
-  }
-
-  FutureEither<Response<dynamic>> put(
-    String path, {
-    dynamic data,
-    Map<String, dynamic>? queryParameters,
-  }) {
-    return runTask(
-      () =>
-          AppConfig.dio.put(path, data: data, queryParameters: queryParameters),
-      operation: 'dio.put',
-      category: LogCategory.network,
-      context: {'path': path},
-      requiresNetwork: true,
-    );
-  }
-
-  FutureEither<Response<dynamic>> patch(
-    String path, {
-    dynamic data,
-    Map<String, dynamic>? queryParameters,
-  }) {
-    return runTask(
-      () => AppConfig.dio.patch(
-        path,
-        data: data,
-        queryParameters: queryParameters,
-      ),
-      operation: 'dio.patch',
-      category: LogCategory.network,
-      context: {'path': path},
-      requiresNetwork: true,
-    );
-  }
-
-  FutureEither<Response<dynamic>> delete(
-    String path, {
-    dynamic data,
-    Map<String, dynamic>? queryParameters,
-  }) {
-    return runTask(
-      () => AppConfig.dio.delete(
-        path,
-        data: data,
-        queryParameters: queryParameters,
-      ),
-      operation: 'dio.delete',
-      category: LogCategory.network,
-      context: {'path': path},
-      requiresNetwork: true,
-    );
+  Future<T> get<T>(String path, {Map<String, dynamic>? queryParameters}) async {
+    try {
+      final res = await _dio.get<T>(path, queryParameters: queryParameters);
+      final data = res.data;
+      if (data == null) {
+        throw const Failure(FailureType.unknown, 'Empty response');
+      }
+      return data;
+    } on DioException catch (e) {
+      throw Failure.fromDio(e);
+    }
   }
 }

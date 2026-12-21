@@ -1,4 +1,4 @@
-# Design system — flutter_codebase
+# Design system — mini_shop
 
 This file documents the design conventions established at generation time. Consult it before changing UI code.
 
@@ -34,15 +34,15 @@ This file documents the design conventions established at generation time. Consu
 
 ## Spacing, borders, motion
 
-Import tokens via `package:flutter_codebase/src/theme/theme_constants.dart`.
+Import tokens via `package:mini_shop/src/theme/theme_constants.dart`.
 
-| Token class | Purpose |
-|-------------|---------|
-| `AppSpacing` | Padding, gaps (`xxs` … `xxxl`, plus `pagePadding`, `itemGap`, `cardPadding`) |
-| `AppBorders` | Border radii (`xs` … `xl`, `button`, `card`, `input`, `dialog`, …) |
-| `AppShadows` | Elevation shadows (`none`, `subtle`, `card`, `elevated`, `modal`) |
-| `AppDurations` | Animation durations (`fast`, `normal`, `medium`, `slow`, …) |
-| `AppCurves` | Standard curves (`standard`, `emphasized`, `pageEnter`, …) |
+| Token class    | Purpose                                                                      |
+| -------------- | ---------------------------------------------------------------------------- |
+| `AppSpacing`   | Padding, gaps (`xxs` … `xxxl`, plus `pagePadding`, `itemGap`, `cardPadding`) |
+| `AppBorders`   | Border radii (`xs` … `xl`, `button`, `card`, `input`, `dialog`, …)           |
+| `AppShadows`   | Elevation shadows (`none`, `subtle`, `card`, `elevated`, `modal`)            |
+| `AppDurations` | Animation durations (`fast`, `normal`, `medium`, `slow`, …)                  |
+| `AppCurves`    | Standard curves (`standard`, `emphasized`, `pageEnter`, …)                   |
 
 **Rules**
 
@@ -63,16 +63,16 @@ Import tokens via `package:flutter_codebase/src/theme/theme_constants.dart`.
 
 Defined in `lib/src/extensions/context_extension.dart`:
 
-| Member | Use |
-|--------|-----|
-| `context.colors` | `ColorScheme` |
-| `context.textTheme` / `context.typography` | Text styles |
-| `context.appColors` | Semantic success/warning/info |
-| `context.designTokens` | Theme extension tokens |
-| `context.isDarkMode` | Brightness check |
-| `context.width` / `context.height` | Screen size |
-| `context.showAppDialog` | Dialog helper |
-| `context.showTypedSnackBar` | Status snackbars |
+| Member                                     | Use                           |
+| ------------------------------------------ | ----------------------------- |
+| `context.colors`                           | `ColorScheme`                 |
+| `context.textTheme` / `context.typography` | Text styles                   |
+| `context.appColors`                        | Semantic success/warning/info |
+| `context.designTokens`                     | Theme extension tokens        |
+| `context.isDarkMode`                       | Brightness check              |
+| `context.width` / `context.height`         | Screen size                   |
+| `context.showAppDialog`                    | Dialog helper                 |
+| `context.showTypedSnackBar`                | Status snackbars              |
 
 Prefer these shortcuts over repeating `Theme.of(context)` in widgets.
 
@@ -125,14 +125,14 @@ Product widgets live under `lib/src/shared/widgets/ui/`.
 
 ### App kit (`ui/app/`) — always generated
 
-| Category | Widgets |
-|---|---|
-| actions | `AppButton`, `AppIconButton`, `AppTextButton`, `AppFab`, `AppSegmentedControl`, `AppToggleGroup`, `AppChip` |
-| inputs | `AppTextField`, `AppSearchField`, `AppPasswordField`, `AppTextArea`, `AppOtpField`, `AppCheckbox`, `AppRadio`, `AppSwitch`, `AppSlider`, `AppNumberStepper`, `AppDropdown`, `AppDatePicker`, `AppTimePicker`, `AppRating`, `AppForm` |
-| display | `AppCard`, `AppAvatar`, `AppBadge`, `AppListTile`, `AppDivider`, `AppIcon`, `CommonImage`, `AppProgressBar`, `AppCircularProgress`, `AppSkeleton`, `AppTooltip`, `AppExpansionPanel`, `AppTimeline`, `AppDataTable` |
-| feedback | `AppLoading`, `AppErrorWidget`, `AppEmptyState`, dialogs/sheets/banner/snack + toast |
-| navigation | `AppScaffold`, `AppTopBar`, `AppBottomNavBar`, `AppTabBar`, `AppNavigationDrawer`, `AppPageIndicator` |
-| layout | `AppGap`, `AppResponsiveBuilder`, `AppSection` |
+| Category   | Widgets                                                                                                                                                                                                                              |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| actions    | `AppButton`, `AppIconButton`, `AppTextButton`, `AppFab`, `AppSegmentedControl`, `AppToggleGroup`, `AppChip`                                                                                                                          |
+| inputs     | `AppTextField`, `AppSearchField`, `AppPasswordField`, `AppTextArea`, `AppOtpField`, `AppCheckbox`, `AppRadio`, `AppSwitch`, `AppSlider`, `AppNumberStepper`, `AppDropdown`, `AppDatePicker`, `AppTimePicker`, `AppRating`, `AppForm` |
+| display    | `AppCard`, `AppAvatar`, `AppBadge`, `AppListTile`, `AppDivider`, `AppIcon`, `CommonImage`, `AppProgressBar`, `AppCircularProgress`, `AppSkeleton`, `AppTooltip`, `AppExpansionPanel`, `AppTimeline`, `AppDataTable`                  |
+| feedback   | `AppLoading`, `AppErrorWidget`, `AppEmptyState`, dialogs/sheets/banner/snack + toast                                                                                                                                                 |
+| navigation | `AppScaffold`, `AppTopBar`, `AppBottomNavBar`, `AppTabBar`, `AppNavigationDrawer`, `AppPageIndicator`                                                                                                                                |
+| layout     | `AppGap`, `AppResponsiveBuilder`, `AppSection`                                                                                                                                                                                       |
 
 Debug gallery: `AppRoutes.uiShowcase` (`/debug/ui-showcase`) in debug builds.
 
