@@ -12,16 +12,16 @@ dependencies:
   cupertino_icons: ^1.0.8
 
   # Navigation
-  go_router: ^17.1.0
+  go_router: ^18.2.1
 
   # Networking
   internet_connection_checker_plus: ^2.9.1+2
-  dio: ^5.9.2
+  dio: ^5.11.1
 
   # State Management
   fpdart: ^1.2.0
   equatable: ^2.0.7
-  flutter_riverpod: ^3.2.1
+  flutter_riverpod: ^3.5.0
 
   # Backend – Firebase
   firebase_core: ^4.5.0
@@ -36,11 +36,11 @@ dependencies:
   # Backend – Appwrite
 
   # Storage
-  shared_preferences: ^2.5.4
+  shared_preferences: ^2.5.6
   flutter_secure_storage: ^10.0.0
 
   # Images & SVG
-  cached_network_image: ^3.4.1
+  cached_network_image: ^4.1.2
   flutter_svg: ^2.2.4
 
   # Icons
@@ -77,11 +77,13 @@ dependencies:
   easy_localization: ^3.0.8
 
   flutter_native_splash: ^2.4.7
+  shimmer: ^4.0.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  mocktail: ^1.0.5
 
   # Code Generation
 
@@ -98,5 +100,4 @@ flutter:
     - assets/images/
     - assets/icons/
     - assets/translations/
-    - .env
 
