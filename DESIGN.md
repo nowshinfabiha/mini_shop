@@ -1,168 +1,109 @@
-# Design system — mini_shop
+# Design system: mini_shop
 
-This file documents the design conventions established at generation time. Consult it before changing UI code.
-
----
-
-## Theme overview
-
-- **Preset:** `material3`
-- **Material 3:** Primary app chrome uses Material 3 theming in `lib/src/theme/theme.dart`.
-- **Dark mode:** Light and dark themes are supported; app can follow system brightness. Use semantic colors — do not branch on brightness in widgets for basic surfaces.
-- **Customization:** Global `ThemeData` lives in `lib/src/theme/theme.dart` — avoid one-off `ThemeData` overrides in feature widgets.
-
-- **Seed color:** `#6750A4` (used to derive `ColorScheme` via `ColorScheme.fromSeed` where applicable).
+Consult this before changing UI code. The assignment asks for **a tidy, usable UI on small and large phones**.
 
 ---
 
-## Color system
+## Theme
 
-- Use `context.colors` (`ColorScheme`) for standard Material roles: `primary`, `onPrimary`, `secondary`, `surface`, `onSurface`, `error`, etc.
-- Use `context.appColors` for semantic extensions: `success`, `warning`, `info`, and their `on*` / container variants (see `lib/src/theme/color_schemes.dart`).
-- Definitions: `lib/src/theme/color_schemes.dart`, applied through `lib/src/theme/theme.dart`.
-- **Do not** hardcode hex colors in widgets — use theme roles or `appColors`.
+- Material 3, defined in `lib/src/theme/theme.dart`. No one-off `ThemeData` in features.
+- Seed color `#6750A4` via `ColorScheme.fromSeed`.
+- Light and dark themes. The app follows the system by default.
+- **Theme toggle (bonus):** an app bar action on the product list switches light / dark, and the choice is saved in `shared_preferences` and restored on start.
 
----
+## Color
+
+- `context.colors` for Material roles, `context.appColors` for success, warning and info.
+- No hardcoded hex colors, `Colors.white` or `Colors.black` for surfaces.
+- Check every screen in both themes.
 
 ## Typography
 
-- Use `context.textTheme` (alias `context.typography`) for all text styles.
-- Roles follow Material 3: `display*`, `headline*`, `title*`, `body*`, `label*`.
-- No custom fonts uploaded — platform default typography (Roboto / SF Pro) via Material/Cupertino theme.
+- `context.textTheme` for all text. Platform default fonts.
+- Discounted price: emphasized `titleLarge` in `primary`. Original price: `bodyMedium`, `onSurfaceVariant`, `TextDecoration.lineThrough`.
+
+## Tokens
+
+Import `package:mini_shop/src/theme/theme_constants.dart`: `AppSpacing`, `AppBorders`, `AppShadows`, `AppDurations`, `AppCurves`. No magic padding or radius numbers.
 
 ---
 
-## Spacing, borders, motion
+## Components
 
-Import tokens via `package:mini_shop/src/theme/theme_constants.dart`.
+Prefer the existing `App*` widgets in `lib/src/shared/widgets/ui/` over raw Material widgets. Check a widget's API before using it.
 
-| Token class    | Purpose                                                                      |
-| -------------- | ---------------------------------------------------------------------------- |
-| `AppSpacing`   | Padding, gaps (`xxs` … `xxxl`, plus `pagePadding`, `itemGap`, `cardPadding`) |
-| `AppBorders`   | Border radii (`xs` … `xl`, `button`, `card`, `input`, `dialog`, …)           |
-| `AppShadows`   | Elevation shadows (`none`, `subtle`, `card`, `elevated`, `modal`)            |
-| `AppDurations` | Animation durations (`fast`, `normal`, `medium`, `slow`, …)                  |
-| `AppCurves`    | Standard curves (`standard`, `emphasized`, `pageEnter`, …)                   |
+| Need                 | Widget                                    |
+| -------------------- | ----------------------------------------- |
+| Screen and app bar   | `AppScaffold`, `AppTopBar`                |
+| Cart count           | `AppBadge`                                |
+| Search               | `AppSearchField`                          |
+| Category chips       | `AppChip`                                 |
+| Product card         | `AppCard`, `CommonImage`                  |
+| Gallery indicator    | `AppPageIndicator`                        |
+| Buttons              | `AppButton`, `AppIconButton`              |
+| Loading              | `AppSkeleton`, `AppLoading`               |
+| Error and no-internet| `AppErrorWidget` with Retry               |
+| Empty                | `AppEmptyState`                           |
 
-**Rules**
+---
 
-- Do not use magic numbers for padding — use `AppSpacing`.
-- Do not use inline `BorderRadius.circular(n)` — use `AppBorders`.
-- Prefer Material 3 tonal elevation on `Card` / `Surface` — custom shadows only via `AppShadows`.
+## Screens
+
+### Product list
+- App bar: title, theme toggle, cart icon with count badge.
+- Below it: search bar, then a horizontally scrolling chip row starting with **All**.
+- 2-column grid. Card: thumbnail, title (max 2 lines, ellipsis), price, rating with star.
+- Pull-to-refresh; footer loader or footer Retry for the next page.
+
+### Product details
+- App bar with cart badge.
+- Swipeable gallery with page indicator.
+- Title, brand, rating, stock ("Out of stock" when 0, with Add to cart disabled), discounted and original price, description.
+- "Add to cart" pinned at the bottom inside `SafeArea`, with a short confirmation toast.
+
+### Cart
+- Item row: thumbnail, title, unit price, − quantity +, remove button, line total.
+- Grand total and Checkout button pinned at the bottom.
+- Empty state with a button back to the products.
+
+### Checkout summary
+- Subtotal, Delivery `$5.00`, Total (emphasized), "Place Order" button.
+
+### Order success
+- Success icon, short message, "Continue shopping" button.
+
+---
+
+## States
+
+| State       | UI                                                    |
+| ----------- | ----------------------------------------------------- |
+| Loading     | Shimmer skeleton shaped like the content              |
+| Empty       | Icon and message, for example "No products found"     |
+| Error       | Message and **Retry** button                          |
+| No internet | Offline icon, "No internet connection", **Retry**     |
+
+---
+
+## Images and motion
+
+- `cached_network_image` with a shimmer placeholder and an error icon fallback.
+- **Hero** from grid image to details image, tag `product-image-<id>`. The first gallery page must show the same image as the card (pass it with the navigation) so the animation does not wait for the details request.
 
 ---
 
 ## Responsive layout (no ScreenUtil)
 
-- Use `MediaQuery`, `LayoutBuilder`, `Flexible`, and `Expanded` for responsiveness.
-- Fixed pixel sizes are acceptable only for elements that should not scale (e.g. icon touch targets defined by tokens).
-
----
-
-## Context extensions
-
-Defined in `lib/src/extensions/context_extension.dart`:
-
-| Member                                     | Use                           |
-| ------------------------------------------ | ----------------------------- |
-| `context.colors`                           | `ColorScheme`                 |
-| `context.textTheme` / `context.typography` | Text styles                   |
-| `context.appColors`                        | Semantic success/warning/info |
-| `context.designTokens`                     | Theme extension tokens        |
-| `context.isDarkMode`                       | Brightness check              |
-| `context.width` / `context.height`         | Screen size                   |
-| `context.showAppDialog`                    | Dialog helper                 |
-| `context.showTypedSnackBar`                | Status snackbars              |
-
-Prefer these shortcuts over repeating `Theme.of(context)` in widgets.
-
----
-
-## Component conventions
-
-- Reusable widgets belong in `lib/src/shared/widgets/`.
-- Default style parameters to theme values, not hardcoded colors.
-- Widget file names match the widget class (`primary_button.dart` → `PrimaryButton`).
-- Do not read theme inside `const` constructors.
-
-### Dark mode checklist
-
-- No raw `Colors.white` / `Colors.black` for surfaces — use `colorScheme` roles.
-- Verify new screens in both light and dark theme.
+- Use `LayoutBuilder`, `MediaQuery`, `Flexible` and `Expanded`.
+- The grid stays at 2 columns. Size card height so that nothing overflows on a 360 dp wide phone or with larger system text.
+- Make detail, checkout and success screens scrollable.
+- Tap targets at least 48 dp; add tooltips to icon buttons.
 
 ---
 
 ## Localization
 
-- User-visible strings use `easy_localization` — files in `assets/translations/`.
-- Do not hardcode display strings in widgets.
-- Add keys to JSON translation files, then run the generate command in **SETUP.md**.
-- Use interpolation in JSON — do not concatenate translated strings in Dart.
-
----
-
-## Do / Don't
-
-**Do**
-
-- `context.colors` / `context.appColors` for color
-- `context.textTheme` for typography
-- `AppSpacing`, `AppBorders`, `AppShadows`, `AppDurations`, `AppCurves` for layout and motion
-- `showAppDialog` and shared widgets for consistent UX
-
----
-
-## UI component library
-
-Product widgets live under `lib/src/shared/widgets/ui/`.
-
-### Platform style
-
-- Config: `adaptive` (adaptive | material | cupertino)
-- Runtime: wrap with `AppPlatformScope`; override per widget via `platform:`
-- Helper: `context.isCupertinoUi` / `context.resolveCupertinoUi(platform)`
-- Prefer **App\*** widgets over raw `ElevatedButton` / `TextField` / `CupertinoButton`
-
-### App kit (`ui/app/`) — always generated
-
-| Category   | Widgets                                                                                                                                                                                                                              |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| actions    | `AppButton`, `AppIconButton`, `AppTextButton`, `AppFab`, `AppSegmentedControl`, `AppToggleGroup`, `AppChip`                                                                                                                          |
-| inputs     | `AppTextField`, `AppSearchField`, `AppPasswordField`, `AppTextArea`, `AppOtpField`, `AppCheckbox`, `AppRadio`, `AppSwitch`, `AppSlider`, `AppNumberStepper`, `AppDropdown`, `AppDatePicker`, `AppTimePicker`, `AppRating`, `AppForm` |
-| display    | `AppCard`, `AppAvatar`, `AppBadge`, `AppListTile`, `AppDivider`, `AppIcon`, `CommonImage`, `AppProgressBar`, `AppCircularProgress`, `AppSkeleton`, `AppTooltip`, `AppExpansionPanel`, `AppTimeline`, `AppDataTable`                  |
-| feedback   | `AppLoading`, `AppErrorWidget`, `AppEmptyState`, dialogs/sheets/banner/snack + toast                                                                                                                                                 |
-| navigation | `AppScaffold`, `AppTopBar`, `AppBottomNavBar`, `AppTabBar`, `AppNavigationDrawer`, `AppPageIndicator`                                                                                                                                |
-| layout     | `AppGap`, `AppResponsiveBuilder`, `AppSection`                                                                                                                                                                                       |
-
-Debug gallery: `AppRoutes.uiShowcase` (`/debug/ui-showcase`) in debug builds.
-
-### Design tokens (required)
-
-```dart
-AppSpacing.md
-AppBorders.card
-AppShadows.elevated
-AppDurations.normal
-AppCurves.standard
-context.colors.primary
-context.appColors.success
-context.textTheme.titleMedium
-context.designTokens.paddingMedium
-```
-
-**Never** hardcode hex colors or magic spacing numbers in feature UI.
-
-### shadcn kit
-
-Not enabled for this project. Re-generate with shadcn opted in from the UI & Theme step to add `ShadApp` wrappers.
-
----
-
-**Don't**
-
-- Hardcode hex colors or arbitrary font families in widgets
-- Magic padding/radius numbers
-- Duplicate theme definitions per screen
-- Bypass design tokens for one-off “quick” UI
-
-For agent workflows and architecture boundaries, see **[AGENTS.md](AGENTS.md)**.
+- User-visible strings go in `assets/translations/en.json` and `es.json`; no hardcoded strings in widgets.
+- Regenerate keys with the command in `SETUP.md` and commit the generated file.
+- API content (titles, descriptions, categories) is shown as received.
+- Currency stays `$` in every language.

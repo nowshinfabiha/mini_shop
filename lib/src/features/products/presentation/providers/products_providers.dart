@@ -1,14 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/misc.dart';
 import 'package:mini_shop/src/core/error/failure.dart';
-import 'package:mini_shop/src/core/network/dio_provider.dart';
 import 'package:mini_shop/src/services/dio_service.dart';
 import '../../data/models/product.dart';
 import '../../data/models/product_category.dart';
 import '../../data/repositories/products_repository.dart';
 
 final productsRepositoryProvider = Provider<ProductsRepository>(
-  (ref) => ProductsRepository(ref.watch(dioProvider as ProviderListenable<DioService>)),
+  (ref) => ProductsRepository(ref.watch(dioServiceProvider)),
 );
 
 final categoriesProvider = FutureProvider<List<ProductCategory>>(
