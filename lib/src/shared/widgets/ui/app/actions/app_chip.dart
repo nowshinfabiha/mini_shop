@@ -36,34 +36,53 @@ class AppChip extends StatelessWidget {
         : context.isCupertinoUi;
     final cs = context.colors;
 
+    final labelColor = selected ? cs.onSecondaryContainer : cs.onSurface;
+    final labelStyle = context.textTheme.labelMedium?.copyWith(
+          color: labelColor,
+          fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+        ) ??
+        TextStyle(
+          color: labelColor,
+          fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+        );
+
     if (!useCupertino) {
       if (onDeleted != null || onSelected == null) {
         return InputChip(
-          label: Text(label),
+          label: Text(label, style: labelStyle),
+          labelStyle: labelStyle,
           avatar: avatar,
           selected: selected,
           onSelected: onSelected,
           onDeleted: onDeleted,
           deleteIconColor: cs.onSurfaceVariant,
+          backgroundColor: cs.surfaceContainerLow,
           selectedColor: cs.secondaryContainer,
           checkmarkColor: cs.onSecondaryContainer,
-          shape: const RoundedRectangleBorder(borderRadius: AppBorders.full),
+          shape: const StadiumBorder(),
+          side: BorderSide(
+            color: selected ? cs.secondary : cs.outlineVariant,
+          ),
         );
       }
 
       return FilterChip(
-        label: Text(label),
+        label: Text(label, style: labelStyle),
+        labelStyle: labelStyle,
         avatar: avatar,
         selected: selected,
         onSelected: onSelected,
+        backgroundColor: cs.surfaceContainerLow,
         selectedColor: cs.secondaryContainer,
         checkmarkColor: cs.onSecondaryContainer,
-        shape: const RoundedRectangleBorder(borderRadius: AppBorders.full),
+        shape: const StadiumBorder(),
+        side: BorderSide(
+          color: selected ? cs.secondary : cs.outlineVariant,
+        ),
       );
     }
 
-    final bg = selected ? cs.secondaryContainer : cs.surfaceContainerHighest;
-    final fg = selected ? cs.onSecondaryContainer : cs.onSurface;
+    final bg = selected ? cs.secondaryContainer : cs.surfaceContainerLow;
 
     return GestureDetector(
       onTap: onSelected == null ? null : () => onSelected!(!selected),
@@ -97,8 +116,8 @@ class AppChip extends StatelessWidget {
             Text(
               label,
               style: TextStyle(
-                color: fg,
-                fontWeight: FontWeight.w500,
+                color: labelColor,
+                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                 fontSize: 13,
               ),
             ),

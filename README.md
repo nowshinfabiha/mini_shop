@@ -27,7 +27,7 @@ flutter build apk --release
 
 | Product list | Product details | Cart | Checkout |
 | --- | --- | --- | --- |
-| ![Product list](screenshots/product_list.png) | ![Product details](screenshots/product_details.png) | ![Cart](screenshots/cart.png) | ![Checkout](screenshots/checkout.png) |
+| ![Product list](screenshots/product_list.jpeg) | ![Product details](screenshots/product_details.jpeg) | ![Cart](screenshots/cart.jpeg) | ![Checkout](screenshots/checkout.jpeg) |
 
 ## Features
 

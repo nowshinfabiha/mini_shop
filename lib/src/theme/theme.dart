@@ -257,11 +257,15 @@ ThemeData _buildTheme(
 
     // Chip Theme
     chipTheme: ChipThemeData(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      shape: const StadiumBorder(),
       side: BorderSide(color: colorScheme.outlineVariant),
       backgroundColor: colorScheme.surfaceContainerLow,
+      selectedColor: colorScheme.secondaryContainer,
+      secondarySelectedColor: colorScheme.secondaryContainer,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      labelStyle: textTheme.labelMedium,
+      labelStyle: textTheme.labelMedium?.copyWith(color: colorScheme.onSurface),
+      secondaryLabelStyle: textTheme.labelMedium?.copyWith(color: colorScheme.onSecondaryContainer),
+      checkmarkColor: colorScheme.onSecondaryContainer,
     ),
 
     // List Tile Theme
