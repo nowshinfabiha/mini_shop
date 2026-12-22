@@ -66,13 +66,16 @@ class ProductListState {
 
   bool get hasMore => products.length < total;
 
-  // loadMoreError is always replaced, so omitting it clears the error.
-  ProductListState copyWith({bool? isLoadingMore, Failure? loadMoreError}) =>
+  ProductListState copyWith({
+    bool? isLoadingMore,
+    Failure? loadMoreError,
+    bool clearLoadMoreError = false,
+  }) =>
       ProductListState(
         products: products,
         total: total,
         isLoadingMore: isLoadingMore ?? this.isLoadingMore,
-        loadMoreError: loadMoreError,
+        loadMoreError: clearLoadMoreError ? null : (loadMoreError ?? this.loadMoreError),
       );
 }
 
@@ -99,7 +102,7 @@ class ProductListNotifier extends AsyncNotifier<ProductListState> {
     final query = ref.read(searchQueryProvider);
     final category = ref.read(selectedCategoryProvider);
 
-    state = AsyncData(current.copyWith(isLoadingMore: true));
+    state = AsyncData(current.copyWith(isLoadingMore: true, clearLoadMoreError: true));
     try {
       final page = await ref.read(productsRepositoryProvider).getProducts(
             limit: _pageSize,
@@ -117,7 +120,12 @@ class ProductListNotifier extends AsyncNotifier<ProductListState> {
         total: page.total,
       ));
     } on Failure catch (e) {
-      state = AsyncData(current.copyWith(loadMoreError: e));
+      state = AsyncData(current.copyWith(isLoadingMore: false, loadMoreError: e));
+    } catch (e) {
+      state = AsyncData(current.copyWith(
+        isLoadingMore: false,
+        loadMoreError: const Failure(FailureType.unknown, 'Something went wrong'),
+      ));
     }
   }
 }
