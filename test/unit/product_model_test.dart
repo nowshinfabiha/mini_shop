@@ -41,7 +41,7 @@ void main() {
         'rating': 3.0,
         'stock': 0,
         'thumbnail': 'https://example.com/thumb2.png',
-        'images': [],
+        'images': <String>[],
       };
 
       final product = Product.fromJson(json);

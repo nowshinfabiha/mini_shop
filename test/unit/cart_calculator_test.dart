@@ -9,8 +9,8 @@ void main() {
       id: 1,
       title: 'Item 1',
       thumbnail: 'thumb1.png',
-      price: 100.0,
-      discountPercentage: 10.0, // discounted price: $90
+      price: 100,
+      discountPercentage: 10, // discounted price: $90
       quantity: 2, // line total: $180
     );
 
@@ -18,8 +18,8 @@ void main() {
       id: 2,
       title: 'Item 2',
       thumbnail: 'thumb2.png',
-      price: 50.0,
-      discountPercentage: 0.0, // discounted price: $50
+      price: 50,
+      discountPercentage: 0, // discounted price: $50
       quantity: 1, // line total: $50
     );
 
